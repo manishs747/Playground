@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advaith Hotel · Reservations</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg-gradient-start: #ecfdf3;
+            --bg-gradient-end: #dcfce7;
+            --card-bg: #ffffff;
+            --accent: #16a34a;
+            --text-main: #022c22;
+            --text-muted: #6b7280;
+            --shadow-soft: 0 16px 40px rgba(15, 23, 42, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            background:
+                radial-gradient(circle at top left, rgba(74, 222, 128, 0.42), transparent 65%),
+                radial-gradient(circle at bottom right, rgba(45, 212, 191, 0.38), transparent 65%),
+                linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-main);
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 960px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 22px 24px 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .title-block h1 {
+            font-size: 1.6rem;
+            letter-spacing: -0.03em;
+        }
+
+        .title-block p {
+            margin-top: 4px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .chip-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            border: 1px solid rgba(22, 163, 74, 0.4);
+            background: rgba(240, 253, 244, 0.96);
+            color: #166534;
+            text-decoration: none;
+        }
+
+        .chip-link span:first-child {
+            font-size: 0.9rem;
+        }
+
+        .table-wrapper {
+            margin-top: 8px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        thead tr {
+            background: rgba(236, 252, 203, 0.9);
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        th {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4b5563;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.6);
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(249, 250, 251, 0.95);
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        tbody tr:hover {
+            background: rgba(187, 247, 208, 0.4);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+        }
+
+        .status-pill span {
+            text-transform: lowercase;
+        }
+
+        .status-confirmed {
+            background: rgba(22, 163, 74, 0.1);
+            color: #166534;
+        }
+
+        .status-cancelled {
+            background: rgba(248, 113, 113, 0.12);
+            color: #b91c1c;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+        }
+
+        .status-confirmed .status-dot {
+            background-color: #22c55e;
+        }
+
+        .status-cancelled .status-dot {
+            background-color: #f97373;
+        }
+
+        .empty {
+            padding: 14px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+<main class="shell">
+    <section class="card" aria-label="Advaith Hotel reservations">
+        <div class="header">
+            <div class="title-block">
+                <h1>Reservations</h1>
+                <p>All reservations currently stored in memory for Advaith Hotel.</p>
+            </div>
+            <a class="chip-link" th:href="@{/hotel}">
+                <span>⟵</span>
+                <span>Back to rooms &amp; booking</span>
+            </a>
+        </div>
+
+        <div class="table-wrapper" th:if="${#lists.size(reservations) > 0}">
+            <table>
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Guest</th>
+                    <th>Room ID</th>
+                    <th>Check‑in</th>
+                    <th>Check‑out</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="reservation, iter : ${reservations}">
+                    <td th:text="${iter.index + 1}">1</td>
+                    <td th:text="${reservation.guestName}">Manish</td>
+                    <td th:text="${reservation.roomId}">1</td>
+                    <td th:text="${reservation.checkInDate}">2026‑03‑10</td>
+                    <td th:text="${reservation.checkOutDate}">2026‑03‑12</td>
+                    <td>
+                        <span class="status-pill"
+                              th:classappend="${reservation.status.name() == 'CONFIRMED'} ? ' status-confirmed' : ' status-cancelled'">
+                            <span class="status-dot"></span>
+                            <span th:text="${#strings.toLowerCase(reservation.status.name())}">confirmed</span>
+                        </span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(reservations)}">
+            No reservations have been created yet. Go back to the hotel page and place a booking to see it listed here.
+        </div>
+    </section>
+</main>
+</body>
+</html>
+
